@@ -10,7 +10,10 @@ import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
 import {
   Bell,
   Bot,
+  CarFront,
+  ClipboardList,
   Crown,
+  FileSpreadsheet,
   GitBranch,
   LayoutDashboard,
   LogOut,
@@ -23,6 +26,7 @@ import {
   Users,
   UsersRound,
   Workflow,
+  Wrench,
   X,
   Zap,
 } from "lucide-react";
@@ -99,6 +103,12 @@ const navItems: NavItem[] = [
   { href: "/automations", labelKey: "automations", icon: Zap },
   { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
   { href: "/agents", labelKey: "aiAgents", icon: Bot },
+];
+
+const workshopNavItems: NavItem[] = [
+  { href: "/vehicles", labelKey: "vehicles", icon: CarFront },
+  { href: "/quotes", labelKey: "quotes", icon: FileSpreadsheet },
+  { href: "/work-orders", labelKey: "workOrders", icon: ClipboardList },
 ];
 
 const bottomNavItems = [
@@ -189,9 +199,9 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4">
           <Link href="/dashboard" className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <MessageSquare className="h-4 w-4" />
+              <Wrench className="h-4 w-4" />
             </div>
-            <span className="text-sm font-semibold text-foreground">
+            <span className="text-sm font-semibold tracking-tight text-foreground">
               {t("title")}
             </span>
           </Link>
@@ -262,6 +272,33 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                         {unreadNotifications > 9 ? "9+" : unreadNotifications}
                       </span>
                     )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="my-4 border-t border-border" />
+
+          <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-widest text-primary">
+            {t("workshopGroup")}
+          </p>
+          <ul className="flex flex-col gap-1">
+            {workshopNavItems.map((item) => {
+              const isActive = pathname.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
+                      isActive
+                        ? "bg-primary/15 text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    )}
+                  >
+                    <item.icon className="h-4 w-4" />
+                    <span className="flex-1">{t(item.labelKey as string)}</span>
                   </Link>
                 </li>
               );
