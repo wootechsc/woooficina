@@ -35,6 +35,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
+import { OficinaPanel } from "@/components/inbox/oficina-panel";
 
 interface ContactSidebarProps {
   contact: Contact | null;
@@ -397,6 +398,9 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               </div>
             </div>
           </div>
+
+          <div className="my-4" />
+          <OficinaPanel contactId={contact.id} />
         </div>
       </ScrollArea>
     </div>
